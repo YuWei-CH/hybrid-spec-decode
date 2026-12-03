@@ -67,7 +67,7 @@ Ours + AV (`dflash_k8_rc1_pb4g8sw_avdg16_cg2304`), throughput (tok/s/gpu) ratios
 |---|---|
 | `infra/modal_app.py` | Modal image (vLLM 0.34.0 + aiperf 0.13.0), server configs, and the `sweep`, `quality`, `profile` entry points |
 | `infra/patches/` | Runtime patches (above) |
-| `kernels/` | Kernel tests (bitwise against upstream), micro-benchmarks, prototypes |
+| `gdn_state_recovery/` | GDN state-recovery kernels: bitwise tests against upstream, micro-benchmarks, prototypes |
 | `analysis/` | Tables and figures from `results/` |
 | `report/` | Figures, Pareto points (CSV), speedup / quality / A/B tables, errata |
 | `snapshots/r063/` | Frozen copy of the code measured in R-063, with SHA-256 sums |

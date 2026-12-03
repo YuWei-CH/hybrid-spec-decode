@@ -10,7 +10,7 @@ Questions (pre-registered P1-P3, plus the per-step design totals of section 2.2)
      Pointer swaps (D1 at a=K, D2 on a checkpoint hit) are assumed free -> optimistic for D1/D2.
   D. Calibration: production commit (gdn_record_commit.commit_all, 24 layers, R=256) vs n = 1..9.
 
-All prototype kernels share kernels/gdn_recover.py's math and tiling (BV=32, 4 warps, grid (B, HV, V/BV)).
+All prototype kernels share gdn_state_recovery/gdn_recover.py's math and tiling (BV=32, 4 warps, grid (B, HV, V/BV)).
 B = R requests x L layers in one launch (state tensors of different layers are independent; this
 drops per-layer launch overhead, which matters only at small R).
 """

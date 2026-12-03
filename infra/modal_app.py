@@ -973,7 +973,7 @@ def _write_manifest(run_dir, args, configs=()):
     # D-026: tie the run to the harness version too (the config tables live in this file), and to the
     # kernel sources where kernel_image mounts them (bytecode caches are not sources).
     man["harness_sha256"] = {Path(__file__).name: sha(Path(__file__))}
-    kdir = Path("/root/kernels")
+    kdir = Path("/root/gdn_state_recovery")
     if kdir.is_dir():
         man["kernels_sha256"] = {str(f.relative_to(kdir)): sha(f) for f in sorted(kdir.rglob("*"))
                                  if f.is_file() and "__pycache__" not in f.parts}
@@ -1510,14 +1510,14 @@ def multiturn(run_id: str,
 # D-012 step A: GDN record/commit kernel prototype (no vLLM server involved)
 # ---------------------------------------------------------------------------
 
-kernel_image = image.add_local_dir("kernels", "/root/kernels")  # mounted at runtime, no rebuild
+kernel_image = image.add_local_dir("gdn_state_recovery", "/root/gdn_state_recovery")  # mounted at runtime, no rebuild
 
 
 @app.function(image=kernel_image, gpu="H100!", volumes=VOLUMES, timeout=1800)
 def gdn_kernel_test(run_id: str, bench_bs: str = "1,8,32,64,128", steps: int = 9, n_accept: int = 6):
     T = steps  # Modal CLI lowercases parameter names, so avoid a capital T
     import sys
-    sys.path.insert(0, "/root/kernels")
+    sys.path.insert(0, "/root/gdn_state_recovery")
     import gdn_recover as g
     run_dir = Path("/results") / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -1546,12 +1546,12 @@ def gdn_kernel_test(run_id: str, bench_bs: str = "1,8,32,64,128", steps: int = 9
 @app.function(image=kernel_image, gpu="H100!", volumes=VOLUMES, timeout=1800)
 def gdn_rc_unit_test(run_id: str, script: str = "test_gdn_rc_vs_upstream.py"):
     """C-004 vs upstream Triton GDN MTP kernel, inside the vLLM image (no server).
-    `script` selects another file in kernels/ (e.g. bench_record_tile.py for R-019). A non-zero
+    `script` selects another file in gdn_state_recovery/ (e.g. bench_record_tile.py for R-019). A non-zero
     exit of the script raises once its output is saved, so `modal run` fails too (REV-005 4a)."""
     run_dir = Path("/results") / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     _write_manifest(run_dir, {"fn": "gdn_rc_unit_test", "script": script})  # D-026: incl. kernels_sha256
-    p = subprocess.run(["python", f"/root/kernels/{script}"], capture_output=True, text=True)
+    p = subprocess.run(["python", f"/root/gdn_state_recovery/{script}"], capture_output=True, text=True)
     out_name = "unit_test.txt" if script.startswith("test_") else script.replace(".py", ".txt")
     (run_dir / out_name).write_text(p.stdout + "\n--- stderr ---\n" + p.stderr)
     results.commit()
@@ -1568,7 +1568,7 @@ def state_dump(run_id: str, config: str = "dflash_k8_rc1_pb4g8sw_cg2304", datase
                osl: int = 512):
     """R-067 (E2, docs/state_recovery_eval.md): serve `config` with the read-only GDN record dump on
     (GDN_RC_DUMP_*; gdn_record_commit._maybe_dump), drive it with aiperf, then run
-    kernels/analyze_state_recovery.py on the dumps in this container. Only the analysis JSON, the
+    gdn_state_recovery/analyze_state_recovery.py on the dumps in this container. Only the analysis JSON, the
     server log and the aiperf output go to the results volume (the dumps are ~100 MiB each)."""
     run_dir = Path("/results") / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -1596,7 +1596,7 @@ def state_dump(run_id: str, config: str = "dflash_k8_rc1_pb4g8sw_cg2304", datase
     if not dumps:
         results.commit()
         raise RuntimeError(f"state_dump: no dumps written; see {run_dir / 'server.log'}")
-    a = subprocess.run(["python", "-I", "/root/kernels/analyze_state_recovery.py", str(dump_dir),
+    a = subprocess.run(["python", "-I", "/root/gdn_state_recovery/analyze_state_recovery.py", str(dump_dir),
                         str(run_dir / "state_recovery_numerics.json")], capture_output=True, text=True)
     (run_dir / "analysis.txt").write_text(a.stdout + "\n--- stderr ---\n" + a.stderr)
     results.commit()

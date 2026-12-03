@@ -59,7 +59,7 @@ is today's R18 gap, which B mirrors); partial-tail CoW (needs hash block < mamba
 config); KV-cache re-init reset; intra-CTA thread races (the prologue/verify barrier on rec_u);
 PP/DP/DBO/KV connector/priority/streaming (fail closed by D-030).
 
-Run:  python3 -I kernels/c3b_ref.py  (from the repo root)
+Run:  python3 -I gdn_state_recovery/c3b_ref.py  (from the repo root)
       options: --n 10000 --workers 12 --control-budget 3000 --seed0 0 --repro SEED [--control X]
 Prints one JSON summary; exit status 1 if any check fails, a control goes undetected, a required
 coverage counter is zero, or the predicate check fails.
@@ -1374,7 +1374,7 @@ def main():
     ok = (main_res["viol"] == 0 and main_res["violA"] == 0 and pred["ok"] and not missing
           and cov["crossings_deferred"] == 0 and all(c["detected"] for c in controls.values()))
     summary = {
-        "model": "kernels/c3b_ref.py (D-030 P0, C3b-lite vs today's eager commit)",
+        "model": "gdn_state_recovery/c3b_ref.py (D-030 P0, C3b-lite vs today's eager commit)",
         "pass": ok,
         "trajectories": main_res["n"],
         "steps": main_res["steps"],

@@ -1016,7 +1016,7 @@ def _c3b_check_config(model_state):
         problems.append("ReplaySSM")
     if getattr(cc, "use_kda_recoverssm", False):
         problems.append("KDA RecoverSSM")
-    # P0 model finding (kernels/c3b_ref.py): with a verify window longer than the mamba block one
+    # P0 model finding (gdn_state_recovery/c3b_ref.py): with a verify window longer than the mamba block one
     # step can cross two boundaries and only the last checkpoint gets written (today's commit too).
     mbs = getattr(cc, "mamba_block_size", None)
     k = getattr(vc, "num_speculative_tokens", 0) or 0

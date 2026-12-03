@@ -1,7 +1,7 @@
 Speculative-decoding research patches for vLLM 0.34.0 (Qwen3.5-4B + DFlash drafter)
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-Parts of infra/patches/ and kernels/ (and their frozen copies in snapshots/r063/) are derived from
+Parts of infra/patches/ and gdn_state_recovery/ (and their frozen copies in snapshots/r063/) are derived from
 vLLM 0.34.0 (https://github.com/vllm-project/vllm), Apache License 2.0, Copyright contributors to
 the vLLM project. This project modified every piece listed here:
 
@@ -32,8 +32,8 @@ the vLLM project. This project modified every piece listed here:
   inside it. Its log line restates record_transient_peak's allocated peak minus current
   (vllm/v1/worker/extensible_kv_cache.py), and before each new dummy-run shape it repeats the
   helper's gc.collect() and empty_cache() calls.
-- kernels/gdn_record_chunk.py: record_chunk_kernel keeps record_kernel's (hence upstream's) slot
-  handling and gate/normalisation expressions; the chunked solve is new. The other kernels/
+- gdn_state_recovery/gdn_record_chunk.py: record_chunk_kernel keeps record_kernel's (hence upstream's) slot
+  handling and gate/normalisation expressions; the chunked solve is new. The other gdn_state_recovery/
   files copy no upstream code: bench_record_*.py, test_gdn_rc_vs_upstream.py and
   test_gdn_rc_single_align.py only import upstream kernels at run time as references (the last also
   restates upstream's running-block and boundary-checkpoint index formulas to derive its expected
