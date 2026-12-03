@@ -1,0 +1,40 @@
+Speculative-decoding research patches for vLLM 0.34.0 (Qwen3.5-4B + DFlash drafter)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Parts of infra/patches/ and kernels/ (and their frozen copies in snapshots/r063/) are derived from
+vLLM 0.34.0 (https://github.com/vllm-project/vllm), Apache License 2.0, Copyright contributors to
+the vLLM project. This project modified every piece listed here:
+
+- infra/patches/gdn_record_commit.py: record_kernel is _gdn_mtp_update_kernel from
+  vllm/third_party/flash_linear_attention/ops/fused_gdn_decode_post_conv_mtp.py with the
+  per-token state store replaced by records; commit_kernel/commit_multi_kernel replay its state
+  update; record_verify keeps that file's BV tile heuristic. (That upstream file carries only
+  vLLM's Apache-2.0 header, no flash-linear-attention/MIT notice.)
+- infra/patches/kv_grouping.py: grouped() copies the bucketing, padding warning and layer split
+  of _get_kv_cache_groups_uniform_page_size (vllm/v1/core/kv_cache_planning.py), with the group
+  size replaced.
+- infra/patches/av_request_aware.py: get_num_tokens is AdaptiveVerificationManager.get_num_tokens
+  (vllm/v1/worker/gpu/spec_decode/adaptive_verification.py) with a new verify cost and a gate;
+  _add_varlen_req_grid rebuilds the dispatch table with the loop of
+  CudaGraphManager._init_candidates (vllm/v1/worker/gpu/cudagraph_utils.py).
+- infra/patches/av_instrument.py: the step trace recomputes get_num_tokens' survival scores
+  (same upstream file).
+- infra/patches/dflash_causal.py (design of upstream PR #67386, "Preserve DFlash per-layer
+  causality"): _split re-creates the drafter's attention groups and metadata builders the way
+  init_attn_backend's Phases 2-3 do (vllm/v1/worker/gpu/attn_utils.py: kernel block size, builder
+  count, shared workspace) and re-applies DFlashSpeculator.set_attn's FlashAttention aot_schedule
+  fix-up (vllm/v1/worker/gpu/spec_decode/dflash/speculator.py) to the new builders; the per-mode
+  groups and the causal check are new.
+- infra/patches/prefill_batching.py: schedule() restates Scheduler.schedule's prefill-hold condition
+  (vllm/v1/core/sched/scheduler.py) to count held steps.
+- infra/patches/av_profile_reserve.py copies no upstream code: it imports _measure_sizing_step
+  (vllm/v1/worker/gpu/warmup.py) at run time and runs GPUModelRunner.profile_adaptive_verification
+  inside it. Its log line restates record_transient_peak's allocated peak minus current
+  (vllm/v1/worker/extensible_kv_cache.py), and before each new dummy-run shape it repeats the
+  helper's gc.collect() and empty_cache() calls.
+- kernels/gdn_record_chunk.py: record_chunk_kernel keeps record_kernel's (hence upstream's) slot
+  handling and gate/normalisation expressions; the chunked solve is new. The other kernels/
+  files copy no upstream code: bench_record_*.py, test_gdn_rc_vs_upstream.py and
+  test_gdn_rc_single_align.py only import upstream kernels at run time as references (the last also
+  restates upstream's running-block and boundary-checkpoint index formulas to derive its expected
+  slots).

@@ -1,0 +1,12 @@
+# not part of the deliverable
+CLAUDE.md
+.claude/
+docs/
+results/
+*.pdf
+
+.venv/
+.env
+__pycache__/
+*.nsys-rep
+*.sqlite
