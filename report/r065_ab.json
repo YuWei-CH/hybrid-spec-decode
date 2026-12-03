@@ -1,0 +1,1906 @@
+{
+ "tool": "analysis/r065_report.py ab",
+ "rule": {
+  "concurrencies": [
+   32,
+   64,
+   128,
+   256
+  ],
+  "tok_s_gpu_abs_change_max": 0.02,
+  "ttft_p99_ratio_max": 1.1,
+  "machines": "all (D-027: both)",
+  "inclusive_tolerance": 1e-09,
+  "no_effect_iff": "every cell of every machine within both limits",
+  "applies_to": [
+   "gate",
+   "cadence",
+   "c022_total"
+  ]
+ },
+ "arms": {
+  "base": "dflash_k8_rc1_pb4g8sw_cg2304",
+  "ui4": "dflash_k8_rc1_ui4g8sw_cg2304",
+  "none": "dflash_k8_rc1_g8sw_cg2304",
+  "nofix": "dflash_k8_rc1_pb4g8sw_nofix_cg2304"
+ },
+ "datasets": {
+  "mt": {
+   "dataset": "MT-Bench",
+   "runs": [
+    "R-065x1",
+    "R-065x2"
+   ],
+   "cells": [
+    {
+     "run": "R-065x1",
+     "concurrency": 16,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 5460.143706754927,
+       "ttft_p99_ms": 142.0680718,
+       "e2e_p99_ms": 2374.2423360900007,
+       "accept_len": 4.422213230831479
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 5953.879595552511,
+       "ttft_p99_ms": 114.62074544,
+       "e2e_p99_ms": 1860.14074854,
+       "accept_len": 4.4373391139412
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 5874.223672518499,
+       "ttft_p99_ms": 110.69643815,
+       "e2e_p99_ms": 1920.70630288,
+       "accept_len": 4.436233450418806
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 5814.528162528233,
+       "ttft_p99_ms": 122.52039133000002,
+       "e2e_p99_ms": 1987.1879698800005,
+       "accept_len": 4.39268733677091
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9170732493202584,
+       "ttft_p99_ms": 1.2394621170420477,
+       "e2e_p99_ms": 1.2763777891288668,
+       "accept_len": 0.9965912266966033
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0135602468470288,
+       "ttft_p99_ms": 1.0354510710153322,
+       "e2e_p99_ms": 0.9684670403542774,
+       "accept_len": 1.0002492347471683
+      },
+      "c022_total": {
+       "tok_s_gpu": 0.929508988957848,
+       "ttft_p99_ms": 1.2834023765741194,
+       "e2e_p99_ms": 1.2361298198115698,
+       "accept_len": 0.996839611859019
+      },
+      "mask": {
+       "tok_s_gpu": 0.939051897958438,
+       "ttft_p99_ms": 1.1595463437375881,
+       "e2e_p99_ms": 1.19477491413828,
+       "accept_len": 1.0067216015611695
+      }
+     }
+    },
+    {
+     "run": "R-065x1",
+     "concurrency": 32,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 7818.769814787586,
+       "ttft_p99_ms": 142.50072521,
+       "e2e_p99_ms": 2641.08901441,
+       "accept_len": 4.169302089286848
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 8203.38732913493,
+       "ttft_p99_ms": 162.66153646,
+       "e2e_p99_ms": 2567.5802379300003,
+       "accept_len": 4.22632764724815
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 7638.593686619614,
+       "ttft_p99_ms": 141.20319024,
+       "e2e_p99_ms": 2826.72640659,
+       "accept_len": 4.197279346021203
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 7949.466307315791,
+       "ttft_p99_ms": 141.13829563,
+       "e2e_p99_ms": 2597.64576538,
+       "accept_len": 4.171112804878049
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9531147928391305,
+       "ttft_p99_ms": 0.8760566776340655,
+       "e2e_p99_ms": 1.02862959271694,
+       "accept_len": 0.9865070664839646
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0739394796590183,
+       "ttft_p99_ms": 1.1519678569834557,
+       "e2e_p99_ms": 0.9083228684403813,
+       "accept_len": 1.0069207452809839
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0235876046769687,
+       "ttft_p99_ms": 1.0091891335301606,
+       "e2e_p99_ms": 0.934327782219312,
+       "accept_len": 0.9933344306089906
+      },
+      "mask": {
+       "tok_s_gpu": 0.9835590859215384,
+       "ttft_p99_ms": 1.0096531531284159,
+       "e2e_p99_ms": 1.0167240851731933,
+       "accept_len": 0.9995658914836629
+      }
+     }
+    },
+    {
+     "run": "R-065x1",
+     "concurrency": 64,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 10152.027166843312,
+       "ttft_p99_ms": 261.68116775,
+       "e2e_p99_ms": 4324.393395,
+       "accept_len": 4.1863563914568065
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 10156.47177858672,
+       "ttft_p99_ms": 252.24062734999998,
+       "e2e_p99_ms": 4257.0210368,
+       "accept_len": 4.1734804170905395
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 9820.629900350206,
+       "ttft_p99_ms": 202.19314655,
+       "e2e_p99_ms": 4580.522047949999,
+       "accept_len": 4.181974631907706
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 10047.39021250864,
+       "ttft_p99_ms": 190.03586824999996,
+       "e2e_p99_ms": 4367.475055399999,
+       "accept_len": 4.124799648009051
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.999562386245903,
+       "ttft_p99_ms": 1.0374267242322572,
+       "e2e_p99_ms": 1.0158261745989972,
+       "accept_len": 1.0030851886386094
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0341975903424012,
+       "ttft_p99_ms": 1.2475231314906305,
+       "e2e_p99_ms": 0.9293746416317804,
+       "accept_len": 0.9979688507069466
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0337450112524136,
+       "ttft_p99_ms": 1.2942138357062924,
+       "e2e_p99_ms": 0.9440830869781254,
+       "accept_len": 1.0010477728668339
+      },
+      "mask": {
+       "tok_s_gpu": 1.0104143416470879,
+       "ttft_p99_ms": 1.3770093517595725,
+       "e2e_p99_ms": 0.9901357970329487,
+       "accept_len": 1.0149235717369853
+      }
+     }
+    },
+    {
+     "run": "R-065x1",
+     "concurrency": 128,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 11232.762301999363,
+       "ttft_p99_ms": 853.6444719399999,
+       "e2e_p99_ms": 8333.71929781,
+       "accept_len": 4.270273348519362
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 11561.303487575176,
+       "ttft_p99_ms": 393.83454258999996,
+       "e2e_p99_ms": 7818.173493659999,
+       "accept_len": 4.26803453265482
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 11209.271278596425,
+       "ttft_p99_ms": 422.46286995999964,
+       "e2e_p99_ms": 7995.12844967,
+       "accept_len": 4.251323908079483
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 11461.237371363164,
+       "ttft_p99_ms": 400.35306099,
+       "e2e_p99_ms": 7944.081800829998,
+       "accept_len": 4.219061234980402
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9715826865085849,
+       "ttft_p99_ms": 2.1675205692373294,
+       "e2e_p99_ms": 1.065941975394646,
+       "accept_len": 1.0005245542995056
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0314054500269736,
+       "ttft_p99_ms": 0.93223468994397,
+       "e2e_p99_ms": 0.9778671528388884,
+       "accept_len": 1.0039306872251204
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.002095678016803,
+       "ttft_p99_ms": 2.020637865810139,
+       "e2e_p99_ms": 1.0423496445706228,
+       "accept_len": 1.00445730338351
+      },
+      "mask": {
+       "tok_s_gpu": 0.9800654098714799,
+       "ttft_p99_ms": 2.13222916250245,
+       "e2e_p99_ms": 1.0490475182341767,
+       "accept_len": 1.012138272162148
+      }
+     }
+    },
+    {
+     "run": "R-065x1",
+     "concurrency": 256,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 12201.57010047773,
+       "ttft_p99_ms": 760.86359088,
+       "e2e_p99_ms": 14946.36751764,
+       "accept_len": 4.2950898771651485
+      },
+      "ui4": {
+       "status": "missing: listed in manifest.json, no row in sweep.jsonl; rejected: config failed: URLError: <urlopen error [Errno 111] Connection refused>",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304"
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 11801.567336765504,
+       "ttft_p99_ms": 693.10054238,
+       "e2e_p99_ms": 15723.9985714,
+       "accept_len": 4.29592304543594
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 12014.980985799659,
+       "ttft_p99_ms": 723.3167536699999,
+       "e2e_p99_ms": 15228.009455669997,
+       "accept_len": 4.259475289612876
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": null,
+       "ttft_p99_ms": null,
+       "e2e_p99_ms": null,
+       "accept_len": null
+      },
+      "cadence": {
+       "tok_s_gpu": null,
+       "ttft_p99_ms": null,
+       "e2e_p99_ms": null,
+       "accept_len": null
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0338940373170684,
+       "ttft_p99_ms": 1.0977679923136578,
+       "e2e_p99_ms": 0.9505449552015087,
+       "accept_len": 0.9998060560531511
+      },
+      "mask": {
+       "tok_s_gpu": 1.0155297053652101,
+       "ttft_p99_ms": 1.0519092596977646,
+       "e2e_p99_ms": 0.9815050063601628,
+       "accept_len": 1.0083612616885282
+      }
+     }
+    },
+    {
+     "run": "R-065x2",
+     "concurrency": 16,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 6360.181697478483,
+       "ttft_p99_ms": 82.09123188,
+       "e2e_p99_ms": 1766.46570834,
+       "accept_len": 4.422547564431251
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 6469.560605883784,
+       "ttft_p99_ms": 97.46052058,
+       "e2e_p99_ms": 1693.28955393,
+       "accept_len": 4.44494259900822
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 6332.469537699607,
+       "ttft_p99_ms": 91.55121425000004,
+       "e2e_p99_ms": 1739.4557113399999,
+       "accept_len": 4.4043253408556655
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 5937.359929647363,
+       "ttft_p99_ms": 188.99920729000004,
+       "e2e_p99_ms": 2211.19930459,
+       "accept_len": 4.38274410211856
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9830933018378675,
+       "ttft_p99_ms": 0.8423024152904642,
+       "e2e_p99_ms": 1.0432153817048972,
+       "accept_len": 0.9949616819389375
+      },
+      "cadence": {
+       "tok_s_gpu": 1.021648910802969,
+       "ttft_p99_ms": 1.064546454991447,
+       "e2e_p99_ms": 0.973459423479983,
+       "accept_len": 1.00922212938626
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0043762010403516,
+       "ttft_p99_ms": 0.8966700502281973,
+       "e2e_p99_ms": 1.0155278440398996,
+       "accept_len": 1.0041373473041493
+      },
+      "mask": {
+       "tok_s_gpu": 1.0712137672031334,
+       "ttft_p99_ms": 0.43434696397450684,
+       "e2e_p99_ms": 0.798872224983599,
+       "accept_len": 1.009081858622193
+      }
+     }
+    },
+    {
+     "run": "R-065x2",
+     "concurrency": 32,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 8240.369509339365,
+       "ttft_p99_ms": 127.84030631999998,
+       "e2e_p99_ms": 2630.6163132800007,
+       "accept_len": 4.190953170856195
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 8377.653695872958,
+       "ttft_p99_ms": 138.16745849999998,
+       "e2e_p99_ms": 2454.37102466,
+       "accept_len": 4.196881589877948
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 8323.853178970297,
+       "ttft_p99_ms": 127.43528943999999,
+       "e2e_p99_ms": 2477.65460269,
+       "accept_len": 4.218111753371868
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 8206.957569816785,
+       "ttft_p99_ms": 133.04085793,
+       "e2e_p99_ms": 2498.3070966799996,
+       "accept_len": 4.171953467675291
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9836130506801419,
+       "ttft_p99_ms": 0.9252562630005965,
+       "e2e_p99_ms": 1.0718087391226498,
+       "accept_len": 0.9985874228531845
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0064634149288678,
+       "ttft_p99_ms": 1.0842166177607575,
+       "e2e_p99_ms": 0.990602573092827,
+       "accept_len": 0.9949669035020351
+      },
+      "c022_total": {
+       "tok_s_gpu": 0.9899705499561371,
+       "ttft_p99_ms": 1.0031782160324647,
+       "e2e_p99_ms": 1.0617364948382755,
+       "accept_len": 0.9935614359923103
+      },
+      "mask": {
+       "tok_s_gpu": 1.00407117244586,
+       "ttft_p99_ms": 0.960910116704627,
+       "e2e_p99_ms": 1.052959548798395,
+       "accept_len": 1.0045541503106676
+      }
+     }
+    },
+    {
+     "run": "R-065x2",
+     "concurrency": 64,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 10045.417613169007,
+       "ttft_p99_ms": 224.46389509999997,
+       "e2e_p99_ms": 4397.909210749999,
+       "accept_len": 4.19449148480685
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 10049.126422808775,
+       "ttft_p99_ms": 187.85594325,
+       "e2e_p99_ms": 4366.0491698999995,
+       "accept_len": 4.186094721734971
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 9843.576283859926,
+       "ttft_p99_ms": 166.98282834999998,
+       "e2e_p99_ms": 4489.700139,
+       "accept_len": 4.197371366441751
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 9947.525411319559,
+       "ttft_p99_ms": 234.81177885,
+       "e2e_p99_ms": 4378.854578399999,
+       "accept_len": 4.133708678010883
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9996309321344242,
+       "ttft_p99_ms": 1.194872470983161,
+       "e2e_p99_ms": 1.0072972244723322,
+       "accept_len": 1.0020058702991792
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0208816524626199,
+       "ttft_p99_ms": 1.1250015651684224,
+       "e2e_p99_ms": 0.9724589693583543,
+       "accept_len": 0.9973134031463269
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.02050487785014,
+       "ttft_p99_ms": 1.3442334000327165,
+       "e2e_p99_ms": 0.9795552207478949,
+       "accept_len": 0.9993138844806714
+      },
+      "mask": {
+       "tok_s_gpu": 1.0098408596914017,
+       "ttft_p99_ms": 0.9559311555805284,
+       "e2e_p99_ms": 1.004351510653949,
+       "accept_len": 1.0147041824982246
+      }
+     }
+    },
+    {
+     "run": "R-065x2",
+     "concurrency": 128,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 11359.75552256407,
+       "ttft_p99_ms": 364.63192662,
+       "e2e_p99_ms": 7999.257960759997,
+       "accept_len": 4.279107273763949
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 11372.473150654221,
+       "ttft_p99_ms": 385.32489235,
+       "e2e_p99_ms": 7841.36307743,
+       "accept_len": 4.267258190327613
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 11194.732704953882,
+       "ttft_p99_ms": 322.16121342,
+       "e2e_p99_ms": 8061.324742049999,
+       "accept_len": 4.288220592319127
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 10987.36531539764,
+       "ttft_p99_ms": 977.0022955999993,
+       "e2e_p99_ms": 8328.57085017,
+       "accept_len": 4.210769378788365
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9988817183455456,
+       "ttft_p99_ms": 0.9462973554503609,
+       "e2e_p99_ms": 1.0201361525758794,
+       "accept_len": 1.0027767439671669
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0158771495831862,
+       "ttft_p99_ms": 1.1960623324560609,
+       "e2e_p99_ms": 0.9727139556265956,
+       "accept_len": 0.9951116316103092
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0147411128036279,
+       "ttft_p99_ms": 1.1318306221569607,
+       "e2e_p99_ms": 0.9923006722497798,
+       "accept_len": 0.9978748018300408
+      },
+      "mask": {
+       "tok_s_gpu": 1.0338925844801543,
+       "ttft_p99_ms": 0.3732150152176165,
+       "e2e_p99_ms": 0.9604598561584813,
+       "accept_len": 1.0162293131796374
+      }
+     }
+    },
+    {
+     "run": "R-065x2",
+     "concurrency": 256,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 12040.037464248351,
+       "ttft_p99_ms": 696.6599208099999,
+       "e2e_p99_ms": 15287.989588749999,
+       "accept_len": 4.314736781580871
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 12013.26118948011,
+       "ttft_p99_ms": 686.7566862599999,
+       "e2e_p99_ms": 15123.835098040001,
+       "accept_len": 4.29968482665466
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 11601.729865403202,
+       "ttft_p99_ms": 642.92676075,
+       "e2e_p99_ms": 15891.972965949999,
+       "accept_len": 4.287575076608785
+      },
+      "nofix": {
+       "status": "missing: listed in manifest.json, no row in sweep.jsonl; rejected: config failed: URLError: <urlopen error [Errno 111] Connection refused>",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304"
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 1.0022288930828949,
+       "ttft_p99_ms": 1.0144202957876274,
+       "e2e_p99_ms": 1.0108540254271399,
+       "accept_len": 1.0035007112225762
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0354715485407147,
+       "ttft_p99_ms": 1.0681725014197117,
+       "e2e_p99_ms": 0.9516650406116469,
+       "accept_len": 1.0028243820410145
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0377795039127915,
+       "ttft_p99_ms": 1.0835758648423937,
+       "e2e_p99_ms": 0.9619944371605659,
+       "accept_len": 1.0063349806094988
+      },
+      "mask": {
+       "tok_s_gpu": null,
+       "ttft_p99_ms": null,
+       "e2e_p99_ms": null,
+       "accept_len": null
+      }
+     }
+    }
+   ],
+   "comparisons": {
+    "gate": {
+     "numerator": "base",
+     "denominator": "ui4",
+     "isolates": "C-022's running-request gate",
+     "verdict": "effect (incomplete)",
+     "direction": {
+      "tok/s/gpu": "lower",
+      "TTFT p99": "higher"
+     },
+     "machines_with_violations": [
+      "R-065x1",
+      "R-065x2"
+     ],
+     "violations": [
+      {
+       "run": "R-065x1",
+       "concurrency": 32,
+       "metric": "tok/s/gpu",
+       "direction": "lower",
+       "ratio": 0.9531147928391305
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 128,
+       "metric": "tok/s/gpu",
+       "direction": "lower",
+       "ratio": 0.9715826865085849
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 128,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 2.1675205692373294
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.194872470983161
+      }
+     ],
+     "missing": [
+      "R-065x1 c=256 (tok/s/gpu, TTFT p99 ratio n/a)"
+     ],
+     "notes": [
+      "R-065x1 c=32: TTFT p99 ratio 0.876 < 1/1.1: lower TTFT, which the one-sided registered limit does not count"
+     ],
+     "summary": "tok/s/gpu lower on 1 of 2 machines (R-065x1): R-065x1 c=32 -4.69%, R-065x1 c=128 -2.84%; TTFT p99 higher on both machines: R-065x1 c=128 \u00d72.1675, R-065x2 c=64 \u00d71.1949; missing: R-065x1 c=256 (tok/s/gpu, TTFT p99 ratio n/a)"
+    },
+    "cadence": {
+     "numerator": "ui4",
+     "denominator": "none",
+     "isolates": "upstream's prefill interval 4",
+     "verdict": "effect (incomplete)",
+     "direction": {
+      "tok/s/gpu": "higher",
+      "TTFT p99": "higher"
+     },
+     "machines_with_violations": [
+      "R-065x1",
+      "R-065x2"
+     ],
+     "violations": [
+      {
+       "run": "R-065x1",
+       "concurrency": 32,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0739394796590183
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 32,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.1519678569834557
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 64,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0341975903424012
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.2475231314906305
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 128,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0314054500269736
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 64,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0208816524626199
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.1250015651684224
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 128,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.1960623324560609
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 256,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0354715485407147
+      }
+     ],
+     "missing": [
+      "R-065x1 c=256 (tok/s/gpu, TTFT p99 ratio n/a)"
+     ],
+     "notes": [],
+     "summary": "tok/s/gpu higher on both machines: R-065x1 c=32 +7.39%, R-065x1 c=64 +3.42%, R-065x1 c=128 +3.14%, R-065x2 c=64 +2.09%, R-065x2 c=256 +3.55%; TTFT p99 higher on both machines: R-065x1 c=32 \u00d71.1520, R-065x1 c=64 \u00d71.2475, R-065x2 c=64 \u00d71.1250, R-065x2 c=128 \u00d71.1961; missing: R-065x1 c=256 (tok/s/gpu, TTFT p99 ratio n/a)"
+    },
+    "c022_total": {
+     "numerator": "base",
+     "denominator": "none",
+     "isolates": "C-022 in total (interval + gate)",
+     "verdict": "effect",
+     "direction": {
+      "tok/s/gpu": "higher",
+      "TTFT p99": "higher"
+     },
+     "machines_with_violations": [
+      "R-065x1",
+      "R-065x2"
+     ],
+     "violations": [
+      {
+       "run": "R-065x1",
+       "concurrency": 32,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0235876046769687
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 64,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0337450112524136
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.2942138357062924
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 128,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 2.020637865810139
+      },
+      {
+       "run": "R-065x1",
+       "concurrency": 256,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0338940373170684
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 64,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.02050487785014
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.3442334000327165
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 128,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.1318306221569607
+      },
+      {
+       "run": "R-065x2",
+       "concurrency": 256,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0377795039127915
+      }
+     ],
+     "missing": [],
+     "notes": [],
+     "summary": "tok/s/gpu higher on both machines: R-065x1 c=32 +2.36%, R-065x1 c=64 +3.37%, R-065x1 c=256 +3.39%, R-065x2 c=64 +2.05%, R-065x2 c=256 +3.78%; TTFT p99 higher on both machines: R-065x1 c=64 \u00d71.2942, R-065x1 c=128 \u00d72.0206, R-065x2 c=64 \u00d71.3442, R-065x2 c=128 \u00d71.1318"
+    },
+    "mask": {
+     "numerator": "base",
+     "denominator": "nofix",
+     "isolates": "the C-019 causal mask at c > 1 (D-027: report AL and tok/s/gpu; no rule)",
+     "verdict": "reported (no registered rule)",
+     "ranges_c32_256": {
+      "R-065x1": {
+       "tok_s_gpu": [
+        0.9800654098714799,
+        1.0155297053652101
+       ],
+       "ttft_p99_ms": [
+        1.0096531531284159,
+        2.13222916250245
+       ],
+       "e2e_p99_ms": [
+        0.9815050063601628,
+        1.0490475182341767
+       ],
+       "accept_len": [
+        0.9995658914836629,
+        1.0149235717369853
+       ]
+      },
+      "R-065x2": {
+       "tok_s_gpu": [
+        1.00407117244586,
+        1.0338925844801543
+       ],
+       "ttft_p99_ms": [
+        0.3732150152176165,
+        0.960910116704627
+       ],
+       "e2e_p99_ms": [
+        0.9604598561584813,
+        1.052959548798395
+       ],
+       "accept_len": [
+        1.0045541503106676,
+        1.0162293131796374
+       ]
+      }
+     }
+    }
+   },
+   "excluded": [
+    "R-065x1 dflash_k8_rc1_ui4g8sw_cg2304 c=None (rejected): config failed: URLError: <urlopen error [Errno 111] Connection refused>",
+    "R-065x1 dflash_k8_rc1_ui4g8sw_cg2304 c=256 (missing): listed in manifest.json, no row in sweep.jsonl",
+    "R-065x2 dflash_k8_rc1_pb4g8sw_nofix_cg2304 c=None (rejected): config failed: URLError: <urlopen error [Errno 111] Connection refused>",
+    "R-065x2 dflash_k8_rc1_pb4g8sw_nofix_cg2304 c=256 (missing): listed in manifest.json, no row in sweep.jsonl"
+   ],
+   "not_in_design": [],
+   "flags": [],
+   "gaps": [
+    "R-065x1 ui4 (dflash_k8_rc1_ui4g8sw_cg2304) c=256: missing: listed in manifest.json, no row in sweep.jsonl; rejected: config failed: URLError: <urlopen error [Errno 111] Connection refused>",
+    "R-065x2 nofix (dflash_k8_rc1_pb4g8sw_nofix_cg2304) c=256: missing: listed in manifest.json, no row in sweep.jsonl; rejected: config failed: URLError: <urlopen error [Errno 111] Connection refused>"
+   ]
+  },
+  "gsm": {
+   "dataset": "GSM8K",
+   "runs": [
+    "R-065x3",
+    "R-065x4"
+   ],
+   "cells": [
+    {
+     "run": "R-065x3",
+     "concurrency": 16,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 7679.0271398521845,
+       "ttft_p99_ms": 450.1931181300019,
+       "e2e_p99_ms": 1631.3173871000001,
+       "accept_len": 5.890897699812047
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 8703.414207187425,
+       "ttft_p99_ms": 89.442081,
+       "e2e_p99_ms": 1314.73379172,
+       "accept_len": 5.986629070402038
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 8280.1567767714,
+       "ttft_p99_ms": 83.71302430000001,
+       "e2e_p99_ms": 1372.29369438,
+       "accept_len": 5.949972860502985
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 8194.364287150314,
+       "ttft_p99_ms": 90.34439653,
+       "e2e_p99_ms": 1430.55289299,
+       "accept_len": 5.924703130622526
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.882300549767092,
+       "ttft_p99_ms": 5.033347984490677,
+       "e2e_p99_ms": 1.240796728108608,
+       "accept_len": 0.9840091361158005
+      },
+      "cadence": {
+       "tok_s_gpu": 1.051117079280842,
+       "ttft_p99_ms": 1.0684368621000828,
+       "e2e_p99_ms": 0.9580556968994851,
+       "accept_len": 1.0061607356467763
+      },
+      "c022_total": {
+       "tok_s_gpu": 0.9274011769190669,
+       "ttft_p99_ms": 5.377814526406995,
+       "e2e_p99_ms": 1.1887523740586934,
+       "accept_len": 0.9900713562774227
+      },
+      "mask": {
+       "tok_s_gpu": 0.9371107837973183,
+       "ttft_p99_ms": 4.9830773730444875,
+       "e2e_p99_ms": 1.1403404900956735,
+       "accept_len": 0.9942941561686439
+      }
+     }
+    },
+    {
+     "run": "R-065x3",
+     "concurrency": 32,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 11172.57852516866,
+       "ttft_p99_ms": 144.32889644999997,
+       "e2e_p99_ms": 2076.1327162,
+       "accept_len": 5.8162381835851225
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 11950.551871684132,
+       "ttft_p99_ms": 124.62007312,
+       "e2e_p99_ms": 1794.24264885,
+       "accept_len": 5.863340757238308
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 11554.357505119226,
+       "ttft_p99_ms": 113.32603415999999,
+       "e2e_p99_ms": 1883.80965704,
+       "accept_len": 5.8438859781546935
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 11604.712783647234,
+       "ttft_p99_ms": 108.23960815999999,
+       "e2e_p99_ms": 1982.9363574700003,
+       "accept_len": 5.799770864545695
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9349006343080425,
+       "ttft_p99_ms": 1.1581512740007929,
+       "e2e_p99_ms": 1.1571081077192509,
+       "accept_len": 0.9919665979509997
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0342896060113573,
+       "ttft_p99_ms": 1.0996597034716176,
+       "e2e_p99_ms": 0.9524543215630739,
+       "accept_len": 1.0033290825927026
+      },
+      "c022_total": {
+       "tok_s_gpu": 0.9669580087182332,
+       "ttft_p99_ms": 1.2735722865429882,
+       "e2e_p99_ms": 1.1020926177128711,
+       "accept_len": 0.9952689366847809
+      },
+      "mask": {
+       "tok_s_gpu": 0.9627621754596533,
+       "ttft_p99_ms": 1.3334203523413788,
+       "e2e_p99_ms": 1.046999167864826,
+       "accept_len": 1.0028393051077402
+      }
+     }
+    },
+    {
+     "run": "R-065x3",
+     "concurrency": 64,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 15539.188860468072,
+       "ttft_p99_ms": 228.3950708,
+       "e2e_p99_ms": 3001.8464003499985,
+       "accept_len": 6.060533468466393
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 15533.598736314309,
+       "ttft_p99_ms": 184.79607159999998,
+       "e2e_p99_ms": 3088.672240099999,
+       "accept_len": 6.054090134880081
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 14990.811049965561,
+       "ttft_p99_ms": 184.19930119999998,
+       "e2e_p99_ms": 3095.3050559999992,
+       "accept_len": 6.064190590295378
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 15374.315984591625,
+       "ttft_p99_ms": 174.9319804,
+       "e2e_p99_ms": 2995.2640647,
+       "accept_len": 6.004654983570647
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 1.0003598730885648,
+       "ttft_p99_ms": 1.2359303356533042,
+       "e2e_p99_ms": 0.97188894353284,
+       "accept_len": 1.0010642942940657
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0362080266731128,
+       "ttft_p99_ms": 1.0032398081649183,
+       "e2e_p99_ms": 0.997857136605278,
+       "accept_len": 0.9983344099653694
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0365809300560673,
+       "ttft_p99_ms": 1.239934512846024,
+       "e2e_p99_ms": 0.9698063182920085,
+       "accept_len": 0.9993969315814649
+      },
+      "mask": {
+       "tok_s_gpu": 1.0107239161756325,
+       "ttft_p99_ms": 1.3056221639848309,
+       "e2e_p99_ms": 1.002197581083943,
+       "accept_len": 1.0093058610442458
+      }
+     }
+    },
+    {
+     "run": "R-065x3",
+     "concurrency": 128,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 16456.01128398307,
+       "ttft_p99_ms": 843.5125717699988,
+       "e2e_p99_ms": 5826.586695609999,
+       "accept_len": 6.043181661575212
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 17020.166082381427,
+       "ttft_p99_ms": 368.20167739999994,
+       "e2e_p99_ms": 5345.891725899999,
+       "accept_len": 6.046400992829565
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 16818.04426110373,
+       "ttft_p99_ms": 296.34785488,
+       "e2e_p99_ms": 5409.35879702,
+       "accept_len": 6.048171993561739
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 17066.115706346704,
+       "ttft_p99_ms": 344.22064677,
+       "e2e_p99_ms": 5312.21138325,
+       "accept_len": 6.021671472378599
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9668537430441206,
+       "ttft_p99_ms": 2.2908982319861613,
+       "e2e_p99_ms": 1.0899185756758052,
+       "accept_len": 0.9994675623965116
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0120181525354384,
+       "ttft_p99_ms": 1.2424644597110233,
+       "e2e_p99_ms": 0.9882671729679007,
+       "accept_len": 0.9997071841319891
+      },
+      "c022_total": {
+       "tok_s_gpu": 0.9784735388074843,
+       "ttft_p99_ms": 2.8463596340576243,
+       "e2e_p99_ms": 1.0771307495483289,
+       "accept_len": 0.9991749024346797
+      },
+      "mask": {
+       "tok_s_gpu": 0.9642505399083434,
+       "ttft_p99_ms": 2.4504996422646714,
+       "e2e_p99_ms": 1.0968288487129638,
+       "accept_len": 1.0035721293158022
+      }
+     }
+    },
+    {
+     "run": "R-065x3",
+     "concurrency": 256,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 17725.939444479634,
+       "ttft_p99_ms": 606.60954326,
+       "e2e_p99_ms": 10506.996680289998,
+       "accept_len": 6.009776823446102
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 17707.71263270884,
+       "ttft_p99_ms": 623.3238651,
+       "e2e_p99_ms": 10547.302233069999,
+       "accept_len": 6.007969674133954
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 17287.347924333826,
+       "ttft_p99_ms": 633.1706046799999,
+       "e2e_p99_ms": 10821.842090059998,
+       "accept_len": 5.99022297089655
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 17587.31529268968,
+       "ttft_p99_ms": 637.7641768899999,
+       "e2e_p99_ms": 10498.35889806,
+       "accept_len": 5.9608971454463076
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 1.0010293148612048,
+       "ttft_p99_ms": 0.9731851726272047,
+       "e2e_p99_ms": 0.9961785912748734,
+       "accept_len": 1.0003007920162994
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0243163214053965,
+       "ttft_p99_ms": 0.9844485206558565,
+       "e2e_p99_ms": 0.9746309496382166,
+       "accept_len": 1.0029626114626495
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0253706654175938,
+       "ttft_p99_ms": 0.9580507035170661,
+       "e2e_p99_ms": 0.9709064864234908,
+       "accept_len": 1.0032642946088242
+      },
+      "mask": {
+       "tok_s_gpu": 1.007882053029866,
+       "ttft_p99_ms": 0.9511502295693014,
+       "e2e_p99_ms": 1.0008227745225584,
+       "accept_len": 1.0082000539192553
+      }
+     }
+    },
+    {
+     "run": "R-065x4",
+     "concurrency": 16,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 7692.874211605421,
+       "ttft_p99_ms": 102.83906343,
+       "e2e_p99_ms": 1564.00340319,
+       "accept_len": 5.9470258542759
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 8031.7427277110855,
+       "ttft_p99_ms": 110.51538204999999,
+       "e2e_p99_ms": 1505.9578397300002,
+       "accept_len": 5.949132634622335
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 7743.083863958619,
+       "ttft_p99_ms": 106.21708964000001,
+       "e2e_p99_ms": 1614.5747858700004,
+       "accept_len": 5.964583333333334
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 7101.193274523129,
+       "ttft_p99_ms": 108.3267854,
+       "e2e_p99_ms": 1921.2964112500001,
+       "accept_len": 5.9292210715893745
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9578088432867127,
+       "ttft_p99_ms": 0.9305407222270016,
+       "e2e_p99_ms": 1.0385439498561306,
+       "accept_len": 0.9996458676456171
+      },
+      "cadence": {
+       "tok_s_gpu": 1.037279573465047,
+       "ttft_p99_ms": 1.0404670512491738,
+       "e2e_p99_ms": 0.9327272127060544,
+       "accept_len": 0.9974095929510026
+      },
+      "c022_total": {
+       "tok_s_gpu": 0.9935155484254915,
+       "ttft_p99_ms": 0.968196961322805,
+       "e2e_p99_ms": 0.968678203622045,
+       "accept_len": 0.9970563779435668
+      },
+      "mask": {
+       "tok_s_gpu": 1.0833213396972392,
+       "ttft_p99_ms": 0.9493410429402439,
+       "e2e_p99_ms": 0.8140354575338302,
+       "accept_len": 1.003002887305356
+      }
+     }
+    },
+    {
+     "run": "R-065x4",
+     "concurrency": 32,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 10482.515123187397,
+       "ttft_p99_ms": 123.96791368,
+       "e2e_p99_ms": 2213.2290004300007,
+       "accept_len": 5.814494034467521
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 11569.666254654494,
+       "ttft_p99_ms": 183.23158452,
+       "e2e_p99_ms": 1911.54383165,
+       "accept_len": 5.841007896371218
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 10505.429862614124,
+       "ttft_p99_ms": 124.96255986999999,
+       "e2e_p99_ms": 2301.7567348200005,
+       "accept_len": 5.819154580827733
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 10944.999564462169,
+       "ttft_p99_ms": 128.80609909,
+       "e2e_p99_ms": 2043.55742733,
+       "accept_len": 5.821532749933705
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9060343567793293,
+       "ttft_p99_ms": 0.6765641087738817,
+       "e2e_p99_ms": 1.157822783754633,
+       "accept_len": 0.9954607385618894
+      },
+      "cadence": {
+       "tok_s_gpu": 1.1013034598258267,
+       "ttft_p99_ms": 1.4662918614232772,
+       "e2e_p99_ms": 0.8304717013457482,
+       "accept_len": 1.0037554107284734
+      },
+      "c022_total": {
+       "tok_s_gpu": 0.9978187718421428,
+       "ttft_p99_ms": 0.9920404464262357,
+       "e2e_p99_ms": 0.9615390570815805,
+       "accept_len": 0.9991991024992588
+      },
+      "mask": {
+       "tok_s_gpu": 0.9577446816191355,
+       "ttft_p99_ms": 0.9624382273496269,
+       "e2e_p99_ms": 1.083027553241645,
+       "accept_len": 0.9987909171401185
+      }
+     }
+    },
+    {
+     "run": "R-065x4",
+     "concurrency": 64,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 15371.865296413976,
+       "ttft_p99_ms": 275.87350619999995,
+       "e2e_p99_ms": 2942.858712099999,
+       "accept_len": 6.080628756356912
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 15376.681796978644,
+       "ttft_p99_ms": 201.2984405,
+       "e2e_p99_ms": 3160.7157306,
+       "accept_len": 6.051520309121854
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 14102.427007087708,
+       "ttft_p99_ms": 198.48421205,
+       "e2e_p99_ms": 3323.7093275499997,
+       "accept_len": 6.0420322476916715
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 14235.740532291811,
+       "ttft_p99_ms": 900.2882394,
+       "e2e_p99_ms": 3653.6078873499982,
+       "accept_len": 6.021833661372271
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.999686765933752,
+       "ttft_p99_ms": 1.370470161193325,
+       "e2e_p99_ms": 0.9310735171812984,
+       "accept_len": 1.0048101048576472
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0903571271278703,
+       "ttft_p99_ms": 1.0141786010128153,
+       "e2e_p99_ms": 0.9509603335048114,
+       "accept_len": 1.001570342732581
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0900155901312776,
+       "ttft_p99_ms": 1.3899015108088542,
+       "e2e_p99_ms": 0.8854139824162253,
+       "accept_len": 1.0063880011034345
+      },
+      "mask": {
+       "tok_s_gpu": 1.079807914561594,
+       "ttft_p99_ms": 0.30642797953670564,
+       "e2e_p99_ms": 0.8054664876023373,
+       "accept_len": 1.0097636531147962
+      }
+     }
+    },
+    {
+     "run": "R-065x4",
+     "concurrency": 128,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 16915.40418881741,
+       "ttft_p99_ms": 383.57872825,
+       "e2e_p99_ms": 5352.210607249999,
+       "accept_len": 6.052337351614981
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 16927.561168394706,
+       "ttft_p99_ms": 396.40568106999996,
+       "e2e_p99_ms": 5332.11680914,
+       "accept_len": 6.040554815597299
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 16545.21855387279,
+       "ttft_p99_ms": 351.29984369,
+       "e2e_p99_ms": 5504.5385809399995,
+       "accept_len": 6.050086236633322
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 16136.767649753654,
+       "ttft_p99_ms": 952.4962137599994,
+       "e2e_p99_ms": 5775.2778789799995,
+       "accept_len": 6.027855408439089
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9992818233260917,
+       "ttft_p99_ms": 0.9676418542101194,
+       "e2e_p99_ms": 1.003768446721864,
+       "accept_len": 1.0019505718228494
+      },
+      "cadence": {
+       "tok_s_gpu": 1.0231089491672154,
+       "ttft_p99_ms": 1.1283969753764054,
+       "e2e_p99_ms": 0.9686764350427071,
+       "accept_len": 0.9984245809624481
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.0223741761850569,
+       "ttft_p99_ms": 1.0918841415383154,
+       "e2e_p99_ms": 0.9723268405788905,
+       "accept_len": 1.0003720798173137
+      },
+      "mask": {
+       "tok_s_gpu": 1.0482523238831938,
+       "ttft_p99_ms": 0.4027089270369009,
+       "e2e_p99_ms": 0.9267451228156799,
+       "accept_len": 1.0040614682199605
+      }
+     }
+    },
+    {
+     "run": "R-065x4",
+     "concurrency": 256,
+     "arms": {
+      "base": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_cg2304",
+       "tok_s_gpu": 17428.708386820083,
+       "ttft_p99_ms": 759.32232428,
+       "e2e_p99_ms": 10713.135534099996,
+       "accept_len": 6.015385494656226
+      },
+      "ui4": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_ui4g8sw_cg2304",
+       "tok_s_gpu": 17530.26966973969,
+       "ttft_p99_ms": 662.11763988,
+       "e2e_p99_ms": 10658.343090849998,
+       "accept_len": 6.013896666400009
+      },
+      "none": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_g8sw_cg2304",
+       "tok_s_gpu": 16931.606514860985,
+       "ttft_p99_ms": 717.6480283099999,
+       "e2e_p99_ms": 10987.838534179999,
+       "accept_len": 5.994804484550178
+      },
+      "nofix": {
+       "status": "ok",
+       "config": "dflash_k8_rc1_pb4g8sw_nofix_cg2304",
+       "tok_s_gpu": 17340.510120383016,
+       "ttft_p99_ms": 742.4877982599988,
+       "e2e_p99_ms": 10660.310488589997,
+       "accept_len": 5.964019401192176
+      }
+     },
+     "ratios": {
+      "gate": {
+       "tok_s_gpu": 0.9942065190762627,
+       "ttft_p99_ms": 1.1468087822242843,
+       "e2e_p99_ms": 1.0051408031044748,
+       "accept_len": 1.0002475646554647
+      },
+      "cadence": {
+       "tok_s_gpu": 1.035357729011317,
+       "ttft_p99_ms": 0.9226216944248153,
+       "e2e_p99_ms": 0.9700127152119103,
+       "accept_len": 1.0031847880775822
+      },
+      "c022_total": {
+       "tok_s_gpu": 1.029359403759046,
+       "ttft_p99_ms": 1.0580706618370284,
+       "e2e_p99_ms": 0.9749993595896518,
+       "accept_len": 1.0034331411740098
+      },
+      "mask": {
+       "tok_s_gpu": 1.0050862555844533,
+       "ttft_p99_ms": 1.0226731349113782,
+       "e2e_p99_ms": 1.0049553008391772,
+       "accept_len": 1.0086126637102795
+      }
+     }
+    }
+   ],
+   "comparisons": {
+    "gate": {
+     "numerator": "base",
+     "denominator": "ui4",
+     "isolates": "C-022's running-request gate",
+     "verdict": "effect",
+     "direction": {
+      "tok/s/gpu": "lower",
+      "TTFT p99": "higher"
+     },
+     "machines_with_violations": [
+      "R-065x3",
+      "R-065x4"
+     ],
+     "violations": [
+      {
+       "run": "R-065x3",
+       "concurrency": 32,
+       "metric": "tok/s/gpu",
+       "direction": "lower",
+       "ratio": 0.9349006343080425
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 32,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.1581512740007929
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.2359303356533042
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 128,
+       "metric": "tok/s/gpu",
+       "direction": "lower",
+       "ratio": 0.9668537430441206
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 128,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 2.2908982319861613
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 32,
+       "metric": "tok/s/gpu",
+       "direction": "lower",
+       "ratio": 0.9060343567793293
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.370470161193325
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 256,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.1468087822242843
+      }
+     ],
+     "missing": [],
+     "notes": [
+      "R-065x4 c=32: TTFT p99 ratio 0.677 < 1/1.1: lower TTFT, which the one-sided registered limit does not count"
+     ],
+     "summary": "tok/s/gpu lower on both machines: R-065x3 c=32 -6.51%, R-065x3 c=128 -3.31%, R-065x4 c=32 -9.40%; TTFT p99 higher on both machines: R-065x3 c=32 \u00d71.1582, R-065x3 c=64 \u00d71.2359, R-065x3 c=128 \u00d72.2909, R-065x4 c=64 \u00d71.3705, R-065x4 c=256 \u00d71.1468"
+    },
+    "cadence": {
+     "numerator": "ui4",
+     "denominator": "none",
+     "isolates": "upstream's prefill interval 4",
+     "verdict": "effect",
+     "direction": {
+      "tok/s/gpu": "higher",
+      "TTFT p99": "higher"
+     },
+     "machines_with_violations": [
+      "R-065x3",
+      "R-065x4"
+     ],
+     "violations": [
+      {
+       "run": "R-065x3",
+       "concurrency": 32,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0342896060113573
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 64,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0362080266731128
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 128,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.2424644597110233
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 256,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0243163214053965
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 32,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.1013034598258267
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 32,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.4662918614232772
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 64,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0903571271278703
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 128,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0231089491672154
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 128,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.1283969753764054
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 256,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.035357729011317
+      }
+     ],
+     "missing": [],
+     "notes": [],
+     "summary": "tok/s/gpu higher on both machines: R-065x3 c=32 +3.43%, R-065x3 c=64 +3.62%, R-065x3 c=256 +2.43%, R-065x4 c=32 +10.13%, R-065x4 c=64 +9.04%, R-065x4 c=128 +2.31%, R-065x4 c=256 +3.54%; TTFT p99 higher on both machines: R-065x3 c=128 \u00d71.2425, R-065x4 c=32 \u00d71.4663, R-065x4 c=128 \u00d71.1284"
+    },
+    "c022_total": {
+     "numerator": "base",
+     "denominator": "none",
+     "isolates": "C-022 in total (interval + gate)",
+     "verdict": "effect",
+     "direction": {
+      "tok/s/gpu": "mixed",
+      "TTFT p99": "higher"
+     },
+     "machines_with_violations": [
+      "R-065x3",
+      "R-065x4"
+     ],
+     "violations": [
+      {
+       "run": "R-065x3",
+       "concurrency": 32,
+       "metric": "tok/s/gpu",
+       "direction": "lower",
+       "ratio": 0.9669580087182332
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 32,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.2735722865429882
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 64,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0365809300560673
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.239934512846024
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 128,
+       "metric": "tok/s/gpu",
+       "direction": "lower",
+       "ratio": 0.9784735388074843
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 128,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 2.8463596340576243
+      },
+      {
+       "run": "R-065x3",
+       "concurrency": 256,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0253706654175938
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 64,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0900155901312776
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 64,
+       "metric": "TTFT p99",
+       "direction": "higher",
+       "ratio": 1.3899015108088542
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 128,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.0223741761850569
+      },
+      {
+       "run": "R-065x4",
+       "concurrency": 256,
+       "metric": "tok/s/gpu",
+       "direction": "higher",
+       "ratio": 1.029359403759046
+      }
+     ],
+     "missing": [],
+     "notes": [],
+     "summary": "tok/s/gpu mixed on both machines: higher in R-065x3 c=64 +3.66%, R-065x3 c=256 +2.54%, R-065x4 c=64 +9.00%, R-065x4 c=128 +2.24%, R-065x4 c=256 +2.94%; lower in R-065x3 c=32 -3.30%, R-065x3 c=128 -2.15%; TTFT p99 higher on both machines: R-065x3 c=32 \u00d71.2736, R-065x3 c=64 \u00d71.2399, R-065x3 c=128 \u00d72.8464, R-065x4 c=64 \u00d71.3899"
+    },
+    "mask": {
+     "numerator": "base",
+     "denominator": "nofix",
+     "isolates": "the C-019 causal mask at c > 1 (D-027: report AL and tok/s/gpu; no rule)",
+     "verdict": "reported (no registered rule)",
+     "ranges_c32_256": {
+      "R-065x3": {
+       "tok_s_gpu": [
+        0.9627621754596533,
+        1.0107239161756325
+       ],
+       "ttft_p99_ms": [
+        0.9511502295693014,
+        2.4504996422646714
+       ],
+       "e2e_p99_ms": [
+        1.0008227745225584,
+        1.0968288487129638
+       ],
+       "accept_len": [
+        1.0028393051077402,
+        1.0093058610442458
+       ]
+      },
+      "R-065x4": {
+       "tok_s_gpu": [
+        0.9577446816191355,
+        1.079807914561594
+       ],
+       "ttft_p99_ms": [
+        0.30642797953670564,
+        1.0226731349113782
+       ],
+       "e2e_p99_ms": [
+        0.8054664876023373,
+        1.083027553241645
+       ],
+       "accept_len": [
+        0.9987909171401185,
+        1.0097636531147962
+       ]
+      }
+     }
+    }
+   },
+   "excluded": [],
+   "not_in_design": [],
+   "flags": [],
+   "gaps": []
+  }
+ }
+}

@@ -1,0 +1,532 @@
+{
+ "dataset": "MT-Bench",
+ "runs": "R-060a1,R-060a2",
+ "high": "R-060h1,R-060h2",
+ "table": {
+  "no speculation (vLLM)": {
+   "1": {
+    "tok_s_gpu": 247.67158293661404,
+    "tok_s_gpu_std": 0.8612529326781804,
+    "tok_s_user": 251.6705418098815,
+    "tok_s_user_std": 0.4122690798231688,
+    "ttft_ms": 32.42930153125,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "2": {
+    "tok_s_gpu": 477.38449836910286,
+    "tok_s_gpu_std": 9.148492828814412,
+    "tok_s_user": 244.89583822401858,
+    "tok_s_user_std": 3.0000000872973924,
+    "ttft_ms": 44.79526907421875,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "4": {
+    "tok_s_gpu": 913.7623832522024,
+    "tok_s_gpu_std": 14.70204305881036,
+    "tok_s_user": 235.5974505797492,
+    "tok_s_user_std": 2.2373329316557498,
+    "ttft_ms": 59.878377462890626,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "8": {
+    "tok_s_gpu": 1729.610792555293,
+    "tok_s_gpu_std": 19.360391682006977,
+    "tok_s_user": 223.68245726968462,
+    "tok_s_user_std": 2.0034038618509062,
+    "ttft_ms": 73.7394687421875,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "16": {
+    "tok_s_gpu": 2991.6504652040485,
+    "tok_s_gpu_std": 155.33296201049689,
+    "tok_s_user": 196.69917755817718,
+    "tok_s_user_std": 7.173135386936923,
+    "ttft_ms": 103.06792602148437,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "32": {
+    "tok_s_gpu": 5199.001416160931,
+    "tok_s_gpu_std": 33.70398773947902,
+    "tok_s_user": 171.8626980859327,
+    "tok_s_user_std": 0.7095956814925728,
+    "ttft_ms": 163.47315204882813,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "64": {
+    "tok_s_gpu": 8173.759733885872,
+    "tok_s_gpu_std": 50.96044318749335,
+    "tok_s_user": 137.09752812216584,
+    "tok_s_user_std": 0.492393546205485,
+    "ttft_ms": 260.44807012792967,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "128": {
+    "tok_s_gpu": 11062.171155780708,
+    "tok_s_gpu_std": 431.1502946723809,
+    "tok_s_user": 92.919660198086,
+    "tok_s_user_std": 3.0102531631363276,
+    "ttft_ms": 373.8819604291992,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "256": {
+    "tok_s_gpu": 13227.544763266616,
+    "tok_s_gpu_std": 632.3952375727989,
+    "tok_s_user": 56.48247908116005,
+    "tok_s_user_std": 2.1226163051638185,
+    "ttft_ms": 711.10075738208,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   }
+  },
+  "upstream DFlash k=8": {
+   "1": {
+    "tok_s_gpu": 708.3385565428185,
+    "tok_s_gpu_std": 10.35361833739168,
+    "tok_s_user": 791.4888715217096,
+    "tok_s_user_std": 4.642736172195813,
+    "ttft_ms": 34.262335484375,
+    "accept_len": 4.426994098610318,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "2": {
+    "tok_s_gpu": 1277.4943319077256,
+    "tok_s_gpu_std": 35.81694496782395,
+    "tok_s_user": 726.7771416464673,
+    "tok_s_user_std": 12.485120300189864,
+    "ttft_ms": 48.24937258203125,
+    "accept_len": 4.394844852701078,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "4": {
+    "tok_s_gpu": 2241.284569718633,
+    "tok_s_gpu_std": 72.14291886781255,
+    "tok_s_user": 637.5276467879573,
+    "tok_s_user_std": 18.415415037943532,
+    "ttft_ms": 52.35577670703125,
+    "accept_len": 4.388651801405097,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "8": {
+    "tok_s_gpu": 3584.7610467335544,
+    "tok_s_gpu_std": 183.90009360032266,
+    "tok_s_user": 515.4583251826828,
+    "tok_s_user_std": 24.78851812927609,
+    "ttft_ms": 61.6258864765625,
+    "accept_len": 4.343630159949421,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "16": {
+    "tok_s_gpu": 5226.4181247272645,
+    "tok_s_gpu_std": 352.9223560670034,
+    "tok_s_user": 380.20814360278825,
+    "tok_s_user_std": 24.743438381377363,
+    "ttft_ms": 77.89192112109374,
+    "accept_len": 4.329996738876881,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "32": {
+    "tok_s_gpu": 6771.816919802274,
+    "tok_s_gpu_std": 449.2625489633225,
+    "tok_s_user": 258.1413830264863,
+    "tok_s_user_std": 13.961754114897625,
+    "ttft_ms": 104.321906140625,
+    "accept_len": 4.166026869044111,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "64": {
+    "tok_s_gpu": 7994.729859473198,
+    "tok_s_gpu_std": 697.3879841255484,
+    "tok_s_user": 151.5285373393683,
+    "tok_s_user_std": 11.07334109826431,
+    "ttft_ms": 139.67428561523437,
+    "accept_len": 4.247701350356239,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "128": {
+    "tok_s_gpu": 8833.148839644415,
+    "tok_s_gpu_std": 782.800596540421,
+    "tok_s_user": 99.32795490728576,
+    "tok_s_user_std": 7.903073860951606,
+    "ttft_ms": 1422.1725894248045,
+    "accept_len": 4.254372593043856,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "256": {
+    "tok_s_gpu": 8885.46755092627,
+    "tok_s_gpu_std": 908.5298600300542,
+    "tok_s_user": 97.24033452715763,
+    "tok_s_user_std": 9.454857825869126,
+    "ttft_ms": 7834.723249085449,
+    "accept_len": 4.287536534568662,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   }
+  },
+  "ours: single-slot GDN + CPU/KV fixes": {
+   "1": {
+    "tok_s_gpu": 712.714823316107,
+    "tok_s_gpu_std": 11.645220691999151,
+    "tok_s_user": 793.8390478075137,
+    "tok_s_user_std": 5.69134773350183,
+    "ttft_ms": 31.9262471328125,
+    "accept_len": 4.332877563704164,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "2": {
+    "tok_s_gpu": 1313.5848612849697,
+    "tok_s_gpu_std": 28.096387241413773,
+    "tok_s_user": 745.8503799536938,
+    "tok_s_user_std": 7.3426251418998065,
+    "ttft_ms": 44.800175171875,
+    "accept_len": 4.343302587187516,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "4": {
+    "tok_s_gpu": 2309.351933171846,
+    "tok_s_gpu_std": 71.0435450385166,
+    "tok_s_user": 656.9995712425676,
+    "tok_s_user_std": 19.81325554567225,
+    "ttft_ms": 48.152713175781244,
+    "accept_len": 4.3435305610487704,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "8": {
+    "tok_s_gpu": 3927.3877224789467,
+    "tok_s_gpu_std": 143.86221679956876,
+    "tok_s_user": 560.1946933167051,
+    "tok_s_user_std": 17.667748559524423,
+    "ttft_ms": 53.1156615703125,
+    "accept_len": 4.329426920396155,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "16": {
+    "tok_s_gpu": 5972.7668654817435,
+    "tok_s_gpu_std": 466.20823490813996,
+    "tok_s_user": 435.02278863686314,
+    "tok_s_user_std": 31.25551179360326,
+    "ttft_ms": 58.79876189453125,
+    "accept_len": 4.266868547441035,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "32": {
+    "tok_s_gpu": 8086.728815449302,
+    "tok_s_gpu_std": 227.58141008242788,
+    "tok_s_user": 308.53564503021533,
+    "tok_s_user_std": 9.41282304848927,
+    "ttft_ms": 80.65519966406251,
+    "accept_len": 4.13585616938679,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "64": {
+    "tok_s_gpu": 10137.133794026113,
+    "tok_s_gpu_std": 9.660018158206217,
+    "tok_s_user": 191.72606899136196,
+    "tok_s_user_std": 0.11311369765253554,
+    "ttft_ms": 126.80133224609375,
+    "accept_len": 4.223968649501058,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "128": {
+    "tok_s_gpu": 11062.14770143349,
+    "tok_s_gpu_std": 188.67767671745378,
+    "tok_s_user": 104.2907450163072,
+    "tok_s_user_std": 1.6059336751485003,
+    "ttft_ms": 247.51922916992186,
+    "accept_len": 4.239008641829027,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "256": {
+    "tok_s_gpu": 12011.984997420393,
+    "tok_s_gpu_std": 11.997846487464773,
+    "tok_s_user": 55.629708773015636,
+    "tok_s_user_std": 0.023334815963611356,
+    "ttft_ms": 441.0866301479492,
+    "accept_len": 4.258701491161808,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   }
+  },
+  "ours + adaptive verification (C-015, gate 16)": {
+   "1": {
+    "tok_s_gpu": 708.3130573741593,
+    "tok_s_gpu_std": 9.975132307863948,
+    "tok_s_user": 788.7167340965967,
+    "tok_s_user_std": 5.152996546826653,
+    "ttft_ms": 31.896677246093752,
+    "accept_len": 4.332877563704164,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "2": {
+    "tok_s_gpu": 1311.1036290914897,
+    "tok_s_gpu_std": 25.52260879850311,
+    "tok_s_user": 744.2174951189072,
+    "tok_s_user_std": 7.199693636928462,
+    "ttft_ms": 44.811571027343746,
+    "accept_len": 4.377617874984919,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "4": {
+    "tok_s_gpu": 2302.548855767207,
+    "tok_s_gpu_std": 101.64452954805309,
+    "tok_s_user": 656.0987503159693,
+    "tok_s_user_std": 24.304208391623224,
+    "ttft_ms": 47.9483986875,
+    "accept_len": 4.336590522480615,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "8": {
+    "tok_s_gpu": 3903.0953130938974,
+    "tok_s_gpu_std": 159.77903317356626,
+    "tok_s_user": 559.4923785278979,
+    "tok_s_user_std": 22.97529897588905,
+    "ttft_ms": 51.81534671484375,
+    "accept_len": 4.34164097697137,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "16": {
+    "tok_s_gpu": 5841.001597304314,
+    "tok_s_gpu_std": 324.7081766587585,
+    "tok_s_user": 425.2695503733629,
+    "tok_s_user_std": 24.037145595446635,
+    "ttft_ms": 60.16685239453125,
+    "accept_len": 4.137309288290201,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "32": {
+    "tok_s_gpu": 7978.588673112923,
+    "tok_s_gpu_std": 568.9585266322086,
+    "tok_s_user": 302.77241073931157,
+    "tok_s_user_std": 17.69314013483132,
+    "ttft_ms": 83.58545548828124,
+    "accept_len": 3.9069736648253213,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "64": {
+    "tok_s_gpu": 11163.607371659677,
+    "tok_s_gpu_std": 7.196252751848002,
+    "tok_s_user": 215.06205972948877,
+    "tok_s_user_std": 0.75056206581451,
+    "ttft_ms": 115.81453636718749,
+    "accept_len": 3.9875213147811026,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "128": {
+    "tok_s_gpu": 13714.745139897437,
+    "tok_s_gpu_std": 75.99768334563495,
+    "tok_s_user": 130.59393763864085,
+    "tok_s_user_std": 0.17205997421370575,
+    "ttft_ms": 204.2343096035156,
+    "accept_len": 3.9816343626348574,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "256": {
+    "tok_s_gpu": 15063.01999233574,
+    "tok_s_gpu_std": 246.07152926823602,
+    "tok_s_user": 71.25785384525705,
+    "tok_s_user_std": 1.1248032915590391,
+    "ttft_ms": 346.5264559912109,
+    "accept_len": 3.6860838787065537,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   }
+  },
+  "no speculation, max_num_seqs 512": {
+   "256": {
+    "tok_s_gpu": 13277.609163397978,
+    "tok_s_gpu_std": 280.7506372212572,
+    "tok_s_user": 57.090109639612436,
+    "tok_s_user_std": 0.6397790325343424,
+    "ttft_ms": 788.1664650756836,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "384": {
+    "tok_s_gpu": 13625.081568556685,
+    "tok_s_gpu_std": 982.0955841437161,
+    "tok_s_user": 40.16793480760718,
+    "tok_s_user_std": 1.3697310054623537,
+    "ttft_ms": 1069.898754962402,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "512": {
+    "tok_s_gpu": 13566.361757043025,
+    "tok_s_gpu_std": 1373.290543181998,
+    "tok_s_user": 33.503495916400944,
+    "tok_s_user_std": 2.6068818058013283,
+    "ttft_ms": 1300.3408839243164,
+    "accept_len": null,
+    "n": 4,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   }
+  },
+  "ours, high-concurrency config (table C, max_num_seqs 512)": {
+   "256": {
+    "tok_s_gpu": 13348.307001733883,
+    "tok_s_gpu_std": 108.96882531674386,
+    "tok_s_user": 59.417722404008494,
+    "tok_s_user_std": 0.11706705941321453,
+    "ttft_ms": 404.1119055024414,
+    "accept_len": 3.4485225963732193,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "384": {
+    "tok_s_gpu": 13762.324877109499,
+    "tok_s_gpu_std": 63.38058522147768,
+    "tok_s_user": 40.5935734157343,
+    "tok_s_user_std": 0.2004908386951098,
+    "ttft_ms": 527.8585874036459,
+    "accept_len": 3.4298208010626365,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   },
+   "512": {
+    "tok_s_gpu": 13291.27619807103,
+    "tok_s_gpu_std": 31.64243588074968,
+    "tok_s_user": 31.88602747854165,
+    "tok_s_user_std": 0.0462362264705775,
+    "ttft_ms": 1787.2106864431153,
+    "accept_len": 3.4272343917011074,
+    "n": 2,
+    "gpus": [
+     "NVIDIA H100 80GB HBM3"
+    ]
+   }
+  }
+ },
+ "flags": [
+  "long-tail? R-060a1 dflash_k8_cg2304 c=128: tok/s/gpu=9387 vs tok/s/user*c=13429",
+  "long-tail? R-060a1 dflash_k8_cg2304 c=256: tok/s/gpu=9528 vs tok/s/user*c=26605",
+  "long-tail? R-060a2 dflash_k8_cg2304 c=128: tok/s/gpu=8280 vs tok/s/user*c=11999",
+  "long-tail? R-060a2 dflash_k8_cg2304 c=256: tok/s/gpu=8243 vs tok/s/user*c=23182",
+  "long-tail? R-060h2 baseline_noat_s512 c=512: tok/s/gpu=12304 vs tok/s/user*c=18401",
+  "long-tail? R-060h2 baseline_s512 c=512: tok/s/gpu=12453 vs tok/s/user*c=18209"
+ ],
+ "dropped": []
+}

@@ -1,0 +1,74 @@
+{
+ "tool": "analysis/r065_report.py quality",
+ "file": "results/R-065q/quality.json",
+ "n": 200,
+ "ref": "baseline@c32",
+ "repeat": "baseline@c8",
+ "rule": {
+  "accuracy_abs_delta_max_pts": 1.5,
+  "identity_margin_below_repeat_pts": 5.0,
+  "inclusive_tolerance": 1e-09
+ },
+ "repeat_vs_ref": {
+  "accuracy_delta_pts": -0.5000000000000004,
+  "identical_text_vs_ref": 0.575,
+  "same_answer_vs_ref": 0.96
+ },
+ "configs": {
+  "dflash_k8_rc1_pb4g8sw_cg2304@c32": {
+   "criteria": {
+    "accuracy": {
+     "value_pct": 91.5,
+     "ref_pct": 92.0,
+     "delta_pts": -0.5000000000000004,
+     "delta_questions": -1,
+     "limit": "|delta| <= 1.5 pts",
+     "pass": true
+    },
+    "identical_text_vs_ref": {
+     "value_pct": 59.5,
+     "repeat_pct": 57.49999999999999,
+     "threshold_pct": 52.49999999999999,
+     "pass": true
+    },
+    "same_answer_vs_ref": {
+     "value_pct": 95.0,
+     "repeat_pct": 96.0,
+     "threshold_pct": 91.0,
+     "pass": true
+    }
+   },
+   "verdict": "PASS"
+  },
+  "dflash_k8_rc1_pb4g8sw_avdg16_cg2304@c32": {
+   "criteria": {
+    "accuracy": {
+     "value_pct": 90.5,
+     "ref_pct": 92.0,
+     "delta_pts": -1.5000000000000013,
+     "delta_questions": -3,
+     "limit": "|delta| <= 1.5 pts",
+     "pass": true
+    },
+    "identical_text_vs_ref": {
+     "value_pct": 55.00000000000001,
+     "repeat_pct": 57.49999999999999,
+     "threshold_pct": 52.49999999999999,
+     "pass": true
+    },
+    "same_answer_vs_ref": {
+     "value_pct": 94.5,
+     "repeat_pct": 96.0,
+     "threshold_pct": 91.0,
+     "pass": true
+    }
+   },
+   "verdict": "PASS"
+  }
+ },
+ "overall": "PASS",
+ "gaps": [],
+ "notes": [
+  "outputs.json: output counts and identity rates checked against quality.json"
+ ]
+}
